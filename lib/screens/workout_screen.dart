@@ -7,6 +7,7 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import 'body_screen.dart' show DateRow;
 import 'exercises_screen.dart';
+import 'sport_calendar.dart';
 
 /// Spor tab: calorie-burning sessions and the gym exercise log.
 class WorkoutScreen extends StatelessWidget {
@@ -16,12 +17,13 @@ class WorkoutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Spor'),
           bottom: const TabBar(
             tabs: [
+              Tab(text: 'Takvim'),
               Tab(text: 'Seanslar'),
               Tab(text: 'Hareketler'),
             ],
@@ -29,6 +31,7 @@ class WorkoutScreen extends StatelessWidget {
         ),
         body: TabBarView(
           children: [
+            SportCalendar(store: store),
             _Sessions(store: store),
             ExercisesTab(store: store),
           ],
@@ -169,17 +172,19 @@ Future<void> showWorkoutSheet(
   BuildContext context,
   TwinStore store, {
   Workout? existing,
+  DateTime? date,
 }) => showModalBottomSheet(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
-  builder: (_) => _WorkoutSheet(store: store, existing: existing),
+  builder: (_) => _WorkoutSheet(store: store, existing: existing, date: date),
 );
 
 class _WorkoutSheet extends StatefulWidget {
   final TwinStore store;
   final Workout? existing;
-  const _WorkoutSheet({required this.store, this.existing});
+  final DateTime? date;
+  const _WorkoutSheet({required this.store, this.existing, this.date});
 
   @override
   State<_WorkoutSheet> createState() => _WorkoutSheetState();
@@ -201,7 +206,7 @@ class _WorkoutSheetState extends State<_WorkoutSheet> {
     final e = widget.existing;
     _type = e?.type ?? WorkoutType.walk;
     _intensity = e?.intensity ?? Intensity.moderate;
-    _date = e?.date ?? widget.store.now;
+    _date = e?.date ?? widget.date ?? widget.store.now;
     _min = TextEditingController(text: '${e?.minutes ?? 30}');
     _hr = TextEditingController(text: e?.avgHr == null ? '' : '${e!.avgHr}');
     _note = TextEditingController(text: e?.note ?? '');

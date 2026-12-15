@@ -11,6 +11,7 @@ import 'screens/today_screen.dart';
 import 'screens/twin_screen.dart';
 import 'screens/workout_screen.dart';
 import 'theme.dart';
+import 'widgets/tour.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -71,6 +72,12 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   int _tab = 0;
+  int _tourStep = 0;
+
+  void _goStep(int i) => setState(() {
+    _tourStep = i;
+    _tab = tourSteps[i].tab ?? 0;
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +89,7 @@ class _ShellState extends State<Shell> {
       FoodScreen(store: s),
       TwinScreen(store: s),
     ];
-    return Scaffold(
+    final scaffold = Scaffold(
       body: pages[_tab],
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
@@ -108,5 +115,26 @@ class _ShellState extends State<Shell> {
         ],
       ),
     );
+    if (s.tourDone) return scaffold;
+    return Stack(
+      children: [
+        scaffold,
+        TourOverlay(
+          step: _tourStep,
+          tabCount: pages.length,
+          barHeight: 80 + MediaQuery.paddingOf(context).bottom,
+          onNext: () => _tourStep == tourSteps.length - 1
+              ? _endTour()
+              : _goStep(_tourStep + 1),
+          onBack: () => _goStep(_tourStep - 1),
+          onSkip: _endTour,
+        ),
+      ],
+    );
+  }
+
+  void _endTour() {
+    setState(() => _tab = 0);
+    widget.store.finishTour();
   }
 }

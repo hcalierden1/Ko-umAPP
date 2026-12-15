@@ -22,6 +22,7 @@ class TwinStore extends ChangeNotifier {
   static const _customExKey = 'custom_ex_v1';
   static const _measureKey = 'measures_v1';
   static const _photoKey = 'progress_photos_v1';
+  static const _tourKey = 'tour_done_v1';
 
   /// Prefs of the removed hologram / 3D scan features; deleted on load.
   static const _legacyKeys = [
@@ -47,6 +48,17 @@ class TwinStore extends ChangeNotifier {
   final List<Exercise> _customEx = [];
   final List<Measurement> _measures = [];
   final List<ProgressPhoto> _photos = [];
+  bool _tourDone = false;
+
+  /// Whether the first-run guide was finished or skipped.
+  bool get tourDone => _tourDone;
+
+  Future<void> finishTour() async {
+    _tourDone = true;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_tourKey, true);
+  }
 
   Profile? get profile => _profile;
   List<BodyEntry> get body => List.unmodifiable(_body);
@@ -97,6 +109,7 @@ class TwinStore extends ChangeNotifier {
       }
     }
     _readList(prefs, _photoKey, _photos, ProgressPhoto.fromJson);
+    _tourDone = prefs.getBool(_tourKey) ?? false;
     if (_photos.isNotEmpty) {
       try {
         await PhotoFiles.init();
@@ -373,6 +386,7 @@ class TwinStore extends ChangeNotifier {
       await PhotoFiles.delete(p.file);
     }
     _photos.clear();
+    _tourDone = false;
     for (final k in [
       _profileKey,
       _bodyKey,
@@ -382,6 +396,7 @@ class TwinStore extends ChangeNotifier {
       _customExKey,
       _measureKey,
       _photoKey,
+      _tourKey,
     ]) {
       await prefs.remove(k);
     }

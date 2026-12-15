@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../data/exercises.dart';
 import '../data/store.dart';
@@ -24,7 +25,10 @@ String _ago(DateTime d, DateTime now) {
 /// Searchable gym exercise library with the last weight of each exercise.
 class ExercisesTab extends StatefulWidget {
   final TwinStore store;
-  const ExercisesTab({super.key, required this.store});
+
+  /// When set, tapping an exercise picks it instead of opening it.
+  final ValueChanged<Exercise>? onPick;
+  const ExercisesTab({super.key, required this.store, this.onPick});
 
   @override
   State<ExercisesTab> createState() => _ExercisesTabState();
@@ -40,12 +44,14 @@ class _ExercisesTabState extends State<ExercisesTab> {
     super.dispose();
   }
 
-  void _open(Exercise e) => Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (_) => ExerciseScreen(store: widget.store, exercise: e),
-    ),
-  );
+  void _open(Exercise e) => widget.onPick != null
+      ? widget.onPick!(e)
+      : Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => ExerciseScreen(store: widget.store, exercise: e),
+          ),
+        );
 
   Future<void> _addCustom() async {
     final e = await showDialog<Exercise>(
@@ -206,6 +212,18 @@ class _ExercisesTabState extends State<ExercisesTab> {
     );
   }
 }
+
+/// Full-screen exercise chooser; returns the chosen exercise.
+Future<Exercise?> pickExercise(BuildContext context, TwinStore store) =>
+    Navigator.push<Exercise>(
+      context,
+      MaterialPageRoute(
+        builder: (c) => Scaffold(
+          appBar: AppBar(title: const Text('Hareket seç')),
+          body: ExercisesTab(store: store, onPick: (e) => Navigator.pop(c, e)),
+        ),
+      ),
+    );
 
 /// One exercise: log today's sets (pre-filled from last time), see the
 /// history and personal records.
@@ -375,6 +393,7 @@ Future<void> showLiftSheet(
   Exercise ex, {
   LiftLog? existing,
   LiftLog? template,
+  DateTime? date,
 }) => showModalBottomSheet(
   context: context,
   isScrollControlled: true,
@@ -384,6 +403,7 @@ Future<void> showLiftSheet(
     exercise: ex,
     existing: existing,
     template: template,
+    date: date,
   ),
 );
 
@@ -392,11 +412,15 @@ class _LiftSheet extends StatefulWidget {
   final Exercise exercise;
   final LiftLog? existing;
   final LiftLog? template;
+
+  /// Day a new log is recorded on (defaults to now).
+  final DateTime? date;
   const _LiftSheet({
     required this.store,
     required this.exercise,
     this.existing,
     this.template,
+    this.date,
   });
 
   @override
@@ -454,7 +478,7 @@ class _LiftSheetState extends State<_LiftSheet> {
     await store.upsertLift(
       LiftLog(
         id: widget.existing?.id ?? store.newId(),
-        date: widget.existing?.date ?? store.now,
+        date: widget.existing?.date ?? widget.date ?? store.now,
         exerciseId: widget.exercise.id,
         sets: sets,
         note: _note.text.trim(),
@@ -489,12 +513,18 @@ class _LiftSheetState extends State<_LiftSheet> {
                   fontWeight: FontWeight.w800,
                 ),
               ),
+              Text(
+                DateFormat('d MMMM EEEE').format(
+                  widget.existing?.date ?? widget.date ?? widget.store.now,
+                ),
+                style: TextStyle(fontSize: 13, color: muted),
+              ),
               if (widget.existing == null && widget.template != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
                   child: Text(
                     'Geçen seferki setlerin dolduruldu (${_ago(widget.template!.date, widget.store.now)}). '
-                    'Bugün ne yaptıysan onu yaz.',
+                    'Bu sefer ne yaptıysan onu yaz.',
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 12, color: muted),
                   ),

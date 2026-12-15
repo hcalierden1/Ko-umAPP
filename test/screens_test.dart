@@ -35,6 +35,7 @@ void main() {
       ),
       addFirstWeighIn: true,
     );
+    await store.finishTour();
     await tester.pumpWidget(DijitalIkizApp(store: store));
     await tester.pump(const Duration(milliseconds: 100));
 
