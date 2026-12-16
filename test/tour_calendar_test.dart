@@ -1,7 +1,6 @@
 import 'package:dijital_ikiz/data/store.dart';
 import 'package:dijital_ikiz/main.dart';
 import 'package:dijital_ikiz/models/models.dart';
-import 'package:dijital_ikiz/screens/sport_calendar.dart';
 import 'package:dijital_ikiz/widgets/tour.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -67,41 +66,50 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('sport calendar shows a week with the moves of each day', (
+  testWidgets('weekly program: fixed weekdays, add and remove moves', (
     tester,
   ) async {
     phone(tester);
     final now = DateTime(2026, 12, 16, 9); // Wednesday
     final store = await _store(now);
     await store.finishTour();
-    final monday = weekStart(now);
-    expect(monday, DateTime(2026, 12, 14));
+    final ex = store.exercises.first;
+    await store.addToPlan(DateTime.monday, ex.id);
+    await store.addToPlan(DateTime.monday, ex.id); // no duplicates
+    await store.addToPlan(DateTime.wednesday, ex.id);
     await store.upsertLift(
       LiftLog(
         id: 'a',
-        date: monday.add(const Duration(hours: 12)),
-        exerciseId: store.exercises.first.id,
+        date: now,
+        exerciseId: ex.id,
         sets: const [LiftSet(40, 10), LiftSet(40, 8)],
       ),
     );
+    expect(store.planFor(DateTime.monday), [ex.id]);
+
     await tester.pumpWidget(DijitalIkizApp(store: store));
     await tester.pump();
     await tester.tap(find.text('Spor').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('Bu hafta'), findsOneWidget);
-    expect(
-      find.textContaining('Pazartesi', findRichText: true),
-      findsOneWidget,
-    );
-    expect(find.text(store.exercises.first.name), findsOneWidget);
-    expect(find.textContaining('2 set'), findsOneWidget);
-    expect(find.text('1 gün spor · 1 hareket'), findsOneWidget);
+    expect(find.text('Haftalık programın'), findsOneWidget);
+    expect(find.text('Bu hafta'), findsNothing);
+    expect(find.byTooltip('Önceki hafta'), findsNothing);
+    expect(find.text(ex.name), findsNWidgets(2));
+    expect(find.textContaining('Bugün: '), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    expect(find.textContaining('Haftada 2 gün'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Önceki hafta'));
-    await tester.pump();
-    expect(find.text('Geçen hafta'), findsOneWidget);
-    expect(find.text(store.exercises.first.name), findsNothing);
+    await tester.tap(find.byTooltip('Programdan çıkar').first);
+    await tester.pumpAndSettle();
+    expect(store.planFor(DateTime.monday), isEmpty);
+    expect(find.text(ex.name), findsOneWidget);
+
+    // The program survives a restart.
+    final again = TwinStore(clock: () => now);
+    await again.load();
+    expect(again.planFor(DateTime.wednesday), [ex.id]);
+    expect(again.planFor(DateTime.monday), isEmpty);
     expect(tester.takeException(), isNull);
   });
 }

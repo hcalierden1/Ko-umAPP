@@ -1,0 +1,146 @@
+# Yemek adı | porsiyonlar (etiket=gram;...) | arama için ek kelimeler. Değerler recipes.txt tariflerinden hesaplanır.
+## Çorbalar
+Mercimek çorbası|1 kase=250;1 küçük kase=180|kirmizi mercimek
+Ezogelin çorbası|1 kase=250;1 küçük kase=180|
+Tarhana çorbası|1 kase=250;1 küçük kase=180|
+Yayla çorbası|1 kase=250;1 küçük kase=180|yogurtlu corba
+Domates çorbası|1 kase=250;1 küçük kase=180|
+Tavuk suyu çorbası (şehriyeli)|1 kase=250;1 küçük kase=180|tavuk corbasi
+Şehriye çorbası|1 kase=250;1 küçük kase=180|
+Sebze çorbası|1 kase=250;1 küçük kase=180|
+Mantar çorbası (kremalı)|1 kase=250;1 küçük kase=180|
+Düğün çorbası|1 kase=250;1 küçük kase=180|
+İşkembe çorbası|1 kase=250|iskembe
+Kelle paça çorbası|1 kase=250|paca
+## Bakliyat ve sulu yemekler
+Kuru fasulye (etli)|1 porsiyon=250;1 kepçe=150|fasulye
+Kuru fasulye (zeytinyağlı, etsiz)|1 porsiyon=250;1 kepçe=150|fasulye
+Etli nohut|1 porsiyon=250;1 kepçe=150|nohut yemegi
+Barbunya pilaki|1 porsiyon=200|barbunya
+Yeşil mercimek yemeği|1 porsiyon=250;1 kepçe=150|mercimek
+Taze fasulye (zeytinyağlı)|1 porsiyon=200|fasulye
+Etli taze fasulye|1 porsiyon=250|fasulye
+Bezelye yemeği|1 porsiyon=250|
+Ispanak yemeği|1 porsiyon=250|
+Pırasa (zeytinyağlı)|1 porsiyon=200|
+Kabak yemeği|1 porsiyon=250|
+Bamya yemeği|1 porsiyon=250|
+Enginar (zeytinyağlı)|1 adet=150|
+Türlü|1 porsiyon=250|
+Patates yemeği (etli)|1 porsiyon=250|
+Kapuska|1 porsiyon=250|lahana yemegi
+## Dolma, sarma, patlıcan
+Karnıyarık|1 adet=250|patlican
+İmam bayıldı|1 adet=220|patlican
+Patlıcan musakka|1 porsiyon=250|musakka
+Hünkar beğendi|1 porsiyon=300|
+Ali nazik|1 porsiyon=300|
+Patlıcan kızartması|1 porsiyon=150|
+Biber dolması (etli)|1 adet=110|dolma
+Yaprak sarma (zeytinyağlı)|1 adet=30;5 adet=150|dolma
+Etli yaprak sarma|1 adet=35;5 adet=175|dolma
+Lahana sarması|1 adet=60;5 adet=300|
+Mücver|1 adet=50|
+## Et, tavuk, balık
+Izgara köfte|1 adet=40;4 adet=160|kofte
+İzmir köfte|1 porsiyon=300|kofte
+İçli köfte|1 adet=70|kofte
+Mercimek köftesi|1 adet=30;5 adet=150|kofte
+Çiğ köfte (etsiz)|1 adet=25;1 porsiyon=150|kofte
+Adana kebap|1 porsiyon=150|kebap
+Urfa kebap|1 porsiyon=150|kebap
+Beyti|1 porsiyon=300|kebap
+İskender|1 porsiyon=350|kebap doner
+Tas kebabı|1 porsiyon=250|
+Orman kebabı|1 porsiyon=250|
+Etli güveç|1 porsiyon=250|
+Et sote|1 porsiyon=200|
+Kuzu şiş|1 porsiyon=150|kebap
+Tavuk şiş|1 porsiyon=200|kebap
+Tavuk sote|1 porsiyon=250|
+Fırın tavuk|1 but=150;1 porsiyon=250|
+Döner (et, porsiyon)|1 porsiyon=150|
+Tavuk döner (porsiyon)|1 porsiyon=150|doner
+Döner dürüm (et)|1 adet=250|doner
+Tavuk dürüm|1 adet=250|doner
+Kokoreç|çeyrek ekmek=150;yarım ekmek=250|
+Hamsi tava|1 porsiyon=200|balik
+Izgara balık (levrek/çupra)|1 porsiyon=200|balik
+Midye dolma|1 adet=20;10 adet=200|
+Sucuklu yumurta|1 porsiyon=140|
+Menemen|1 porsiyon=250|
+Omlet (peynirli)|1 porsiyon=150;2 yumurtalı=120|
+## Pilav, makarna, hamur işi
+Pirinç pilavı (tereyağlı)|1 porsiyon=150;1 yemek kaşığı=25|pilav
+Bulgur pilavı|1 porsiyon=150;1 yemek kaşığı=25|pilav
+Nohutlu pilav|1 porsiyon=180|pilav
+Tavuk pilav|1 porsiyon=300|pilav
+Makarna (domates soslu)|1 tabak=250|
+Kıymalı makarna|1 tabak=250|
+Fırın makarna|1 dilim=200|
+Erişte (tereyağlı, cevizli)|1 tabak=200|
+Mantı (yoğurtlu)|1 porsiyon=300|
+Kısır|1 porsiyon=150|
+Lahmacun|1 adet=120|
+Kıymalı pide|1 adet=300;1 dilim=60|pide
+Kaşarlı pide|1 adet=300;1 dilim=60|pide
+Kuşbaşılı pide|1 adet=300;1 dilim=60|pide
+Etli ekmek|1 adet=300|
+Su böreği|1 dilim=120|borek
+Sigara böreği|1 adet=30|borek
+Ispanaklı börek|1 dilim=120|borek
+Kıymalı börek|1 dilim=120|borek
+Patatesli börek|1 dilim=120|borek
+Gözleme (peynirli)|1 adet=200|
+Gözleme (patatesli)|1 adet=200|
+Kumpir|1 adet=450|
+Kaşarlı tost|1 adet=120|tost
+Karışık tost|1 adet=140|tost
+Islak hamburger|1 adet=110|
+## Kahvaltılık ve fırın
+Simit|1 adet=90|
+Poğaça (peynirli)|1 adet=70|pogaca
+Açma|1 adet=80|
+Pişi|1 adet=60|
+Bazlama|1 adet=120|ekmek
+Katmer|1 adet=150|
+Sucuk|1 dilim=10;5 dilim=50|
+Pastırma|1 dilim=10;5 dilim=50|
+Kaşar peyniri|1 dilim=20;1 kibrit kutusu=30|peynir
+Tahin pekmez|1 yemek kaşığı=20|
+## Salata, meze
+Çoban salatası|1 kase=150|salata
+Mevsim salata|1 kase=150|salata yesil salata
+Gavurdağı salatası|1 kase=150|salata
+Piyaz|1 porsiyon=150|salata
+Patates salatası|1 porsiyon=150|salata
+Cacık|1 kase=200|
+Haydari|1 yemek kaşığı=20;1 porsiyon=80|meze
+Ezme (acılı)|1 yemek kaşığı=20;1 porsiyon=80|meze
+Atom|1 porsiyon=80|meze
+## Tatlılar
+Baklava|1 dilim=40;2 dilim=80|tatli
+Künefe|1 porsiyon=150|tatli
+Kadayıf (şerbetli)|1 dilim=80|tatli
+Şekerpare|1 adet=40|tatli
+Revani|1 dilim=80|tatli
+Lokma|1 adet=15;5 adet=75|tatli
+Sütlaç|1 kase=200|tatli
+Kazandibi|1 porsiyon=150|tatli
+Tavuk göğsü (tatlı)|1 porsiyon=150|tatli
+Keşkül|1 kase=150|tatli
+Supangle|1 kase=150|tatli
+Profiterol|1 porsiyon=150|tatli
+Trileçe|1 dilim=150|tatli
+Aşure|1 kase=200|tatli
+İrmik helvası|1 porsiyon=80|tatli helva
+Tahin helvası|1 dilim=40|tatli helva
+Lokum|1 adet=15|tatli
+Maraş dondurması|1 top=50|tatli
+## İçecekler
+Ayran|1 bardak=200;1 şişe=300|
+Türk kahvesi (şekersiz)|1 fincan=65|kahve
+Türk kahvesi (orta şekerli)|1 fincan=65|kahve
+Çay (1 şekerli)|1 ince belli bardak=100|cay
+Salep|1 bardak=200|
+Limonata|1 bardak=200|

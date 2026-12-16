@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/store.dart';
-import '../logic/food_search.dart';
+import '../data/turkish_dishes.dart';
 import '../models/food_item.dart';
 import '../models/models.dart';
 import '../services/open_food_facts.dart';
@@ -236,6 +236,10 @@ class _FoodSheetState extends State<_FoodSheet> {
       ),
     );
     if (p == null || !mounted) return;
+    _apply(p);
+  }
+
+  void _apply(FoodItem p) {
     setState(() {
       _name.text = p.title;
       if (p.kcalPer100 == null) {
@@ -273,19 +277,60 @@ class _FoodSheetState extends State<_FoodSheet> {
     super.dispose();
   }
 
-  /// Recently logged foods first, then common home dishes.
-  List<(String, int)> get _suggestions {
-    final seen = <String>{};
-    final out = <(String, int)>[];
+  /// Foods logged most often in the last 60 days (ties: most recent),
+  /// then a few everyday Turkish dishes.
+  List<FoodItem> get _suggestions {
+    final since = widget.store.now.subtract(const Duration(days: 60));
+    final count = <String, int>{};
+    final latest = <String, FoodEntry>{};
     for (final f in widget.store.food) {
-      if (seen.add(f.name.toLowerCase())) out.add((f.name, f.kcal));
-      if (out.length >= 8) break;
+      if (f.date.isBefore(since)) continue;
+      final k = f.name.toLowerCase();
+      count[k] = (count[k] ?? 0) + 1;
+      latest.putIfAbsent(k, () => f); // list is newest first
     }
-    for (final q in homeDishes) {
-      if (seen.add(q.$1.toLowerCase())) out.add(q);
+    final keys = latest.keys.toList()
+      ..sort((a, b) => count[b]!.compareTo(count[a]!));
+    final out = <FoodItem>[
+      for (final k in keys.take(10))
+        () {
+          final f = latest[k]!;
+          // A Turkish dish keeps its portions; anything else its last kcal.
+          for (final d in turkishDishes) {
+            if (d.name.toLowerCase() == k) return FoodItem.dish(d);
+          }
+          return FoodItem(
+            name: f.name,
+            portionKcal: f.kcal,
+            source: FoodSource.recent,
+            check: KcalCheck.unverified,
+          );
+        }(),
+    ];
+    final seen = {for (final f in out) f.name.toLowerCase()};
+    for (final d in turkishDishes) {
+      if (out.length >= 16) break;
+      if (_everyday.contains(d.name) && seen.add(d.name.toLowerCase())) {
+        out.add(FoodItem.dish(d));
+      }
     }
     return out;
   }
+
+  static const _everyday = {
+    'Mercimek çorbası',
+    'Kuru fasulye (etli)',
+    'Pirinç pilavı (tereyağlı)',
+    'Bulgur pilavı',
+    'Menemen',
+    'Simit',
+    'Çoban salatası',
+    'Ayran',
+    'Izgara köfte',
+    'Tavuk sote',
+    'Etli nohut',
+    'Ezogelin çorbası',
+  };
 
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
@@ -419,8 +464,11 @@ class _FoodSheetState extends State<_FoodSheet> {
                 if (_picked!.check != KcalCheck.verified) ...[
                   const SizedBox(height: 8),
                   Text(
-                    '${_picked!.checkNote} Paketin etiketiyle karşılaştır; '
-                    'farklıysa kaloriyi elle düzelt.',
+                    _picked!.source == FoodSource.dish
+                        ? '${_picked!.checkNote} Kendi tarifin farklıysa '
+                              'kaloriyi elle düzeltebilirsin.'
+                        : '${_picked!.checkNote} Paketin etiketiyle '
+                              'karşılaştır; farklıysa kaloriyi elle düzelt.',
                     style: const TextStyle(
                       fontSize: 12,
                       color: Color(0xFFE0A100),
@@ -452,12 +500,15 @@ class _FoodSheetState extends State<_FoodSheet> {
                         Padding(
                           padding: const EdgeInsets.only(right: 8),
                           child: ActionChip(
-                            label: Text('${s.$1} · ${s.$2}'),
-                            onPressed: () => setState(() {
-                              _picked = null;
-                              _name.text = s.$1;
-                              _kcal.text = '${s.$2}';
-                            }),
+                            avatar: s.source == FoodSource.dish
+                                ? null
+                                : const Icon(Icons.history, size: 16),
+                            label: Text(
+                              s.kcalPer100 == null
+                                  ? '${s.name} · ${s.portionKcal}'
+                                  : s.name,
+                            ),
+                            onPressed: () => _apply(s),
                           ),
                         ),
                     ],

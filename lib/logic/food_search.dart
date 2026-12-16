@@ -1,35 +1,10 @@
 import 'dart:async';
 
 import '../data/exercises.dart' show searchKey;
+import '../data/turkish_dishes.dart';
 import '../data/usda_foods.dart';
 import '../models/food_item.dart';
 import '../services/open_food_facts.dart';
-
-/// Home-cooked dishes have no single recipe, so these stay rough
-/// per-portion averages and are labelled that way.
-const homeDishes = <(String, int)>[
-  ('Mercimek çorbası (1 kase)', 150),
-  ('Ezogelin çorbası (1 kase)', 160),
-  ('Tarhana çorbası (1 kase)', 130),
-  ('Yayla çorbası (1 kase)', 140),
-  ('Kuru fasulye (1 porsiyon)', 300),
-  ('Etli nohut (1 porsiyon)', 330),
-  ('Karnıyarık (1 porsiyon)', 350),
-  ('Türlü (1 porsiyon)', 200),
-  ('Zeytinyağlı sebze (1 porsiyon)', 180),
-  ('Menemen (1 porsiyon)', 250),
-  ('Sucuklu yumurta', 350),
-  ('Köfte (4 adet)', 300),
-  ('Mantı (1 porsiyon)', 550),
-  ('Lahmacun', 250),
-  ('Döner dürüm', 600),
-  ('Kıymalı pide (1 adet)', 750),
-  ('Su böreği (1 dilim)', 300),
-  ('Poğaça (1 adet)', 250),
-  ('Simit', 280),
-  ('Baklava (2 dilim)', 330),
-  ('Sütlaç (1 kase)', 260),
-];
 
 List<String> _tokens(String s) =>
     searchKey(s).split(' ').where((t) => t.isNotEmpty).toList();
@@ -75,19 +50,19 @@ List<FoodItem> searchUsda(String query) {
   return _sorted(out, query);
 }
 
-List<FoodItem> searchDishes(String query) => [
-  for (final d in homeDishes)
-    if (matchesQuery(d.$1, query))
-      FoodItem(
-        name: d.$1,
-        portionKcal: d.$2,
-        source: FoodSource.dish,
-        check: KcalCheck.unverified,
-        checkNote:
-            'Tarife ve porsiyona göre ±%25 değişir. Kesin değer '
-            'için malzemeleri tek tek ekle.',
-      ),
-];
+/// Turkish dishes matching [query], best first.
+List<FoodItem> searchDishes(String query) {
+  final out = [
+    for (final d in turkishDishes)
+      if (matchesQuery('${d.name} ${d.aliases.join(' ')}', query))
+        FoodItem.dish(d),
+  ];
+  out.sort((a, b) {
+    final r = _rank(a.name, query).compareTo(_rank(b.name, query));
+    return r != 0 ? r : a.name.length.compareTo(b.name.length);
+  });
+  return out;
+}
 
 /// The kind of product, which in Turkish names is usually the last word:
 /// "Beyaz Çikolatalı **Gofret**", "Light **Süt**".

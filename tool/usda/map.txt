@@ -8,18 +8,18 @@
 170845|Mozzarella|peynir|1 dilim=28
 171247|Parmesan (rendelenmiş)|peynir|1 yemek kaşığı=5
 171251|İsviçre peyniri (emmental)|emmental,peynir|1 dilim=28
-172179|Cottage peyniri|lor,süzme peynir,peynir|1 su bardağı=210
+172179|Cottage peyniri|lor,süzme peynir,peynir|1 su bardağı=175
 171248|Ricotta (yarım yağlı)|lor,peynir|yarım su bardağı=124
 173418|Krem peynir|labne,peynir|1 yemek kaşığı=14.5
-171265|Süt (tam yağlı, %3,3)|süt|1 su bardağı=244
-171267|Süt (yarım yağlı, %2)|süt,light süt|1 su bardağı=244
-171269|Süt (yağsız)|süt|1 su bardağı=245
+171265|Süt (tam yağlı, %3,3)|süt|1 su bardağı=203
+171267|Süt (yarım yağlı, %2)|süt,light süt|1 su bardağı=203
+171269|Süt (yağsız)|süt|1 su bardağı=204
 170880|Kakaolu süt (az yağlı)|süt,çikolatalı süt|1 kutu (200 ml)=200
-171284|Yoğurt (tam yağlı)|yogurt|1 kase=245;1 yemek kaşığı=15
-170887|Yoğurt (yağsız)|yogurt|1 kase=245
+171284|Yoğurt (tam yağlı)|yogurt|1 kase=200;1 yemek kaşığı=15
+170887|Yoğurt (yağsız)|yogurt|1 kase=200
 171304|Süzme yoğurt (tam yağlı)|greek yogurt,yogurt|1 yemek kaşığı=20;1 kase=170
 170894|Süzme yoğurt (yağsız)|greek yogurt,yogurt|1 kase=170
-170904|Kefir (az yağlı)|kefir|1 su bardağı=243
+170904|Kefir (az yağlı)|kefir|1 su bardağı=202
 173410|Tereyağı|tere yağı|1 tatlı kaşığı=5;1 yemek kaşığı=14.2
 170859|Krema (sıvı, yüksek yağlı)|krema,kaymak|1 yemek kaşığı=15
 174924|Beyaz ekmek|ekmek,francala|1 dilim=29
@@ -30,13 +30,13 @@
 172749|Tam buğday kraker|kraker|1 adet=4.6
 170250|Pirinç patlağı (kepekli)|pirinç patlağı|1 adet=9
 168878|Pirinç pilavı (sade, haşlanmış pirinç)|pilav,pirinç|1 su bardağı=158
-169704|Esmer pirinç (haşlanmış)|pilav,pirinç|1 su bardağı=202
-170287|Bulgur (haşlanmış)|bulgur pilavı|1 su bardağı=182
+169704|Esmer pirinç (haşlanmış)|pilav,pirinç|1 su bardağı=168
+170287|Bulgur (haşlanmış)|bulgur pilavı|1 su bardağı=152
 169737|Makarna (haşlanmış, sade)|makarna,spagetti|1 su bardağı=124
 173904|Yulaf ezmesi (kuru)|yulaf|1 yemek kaşığı=8;yarım su bardağı=40
 174648|Mısır gevreği (sade)|corn flakes|1 kase=28
 168894|Buğday unu|un|1 su bardağı=125;1 yemek kaşığı=8
-172421|Mercimek (haşlanmış)|kırmızı mercimek,yeşil mercimek|1 su bardağı=198
+172421|Mercimek (haşlanmış)|kırmızı mercimek,yeşil mercimek|1 su bardağı=165
 173757|Nohut (haşlanmış)|nohut|1 su bardağı=164
 175203|Kuru fasulye (haşlanmış tane)|fasulye|1 su bardağı=179
 173736|Barbunya (haşlanmış tane)|fasulye|1 su bardağı=177
@@ -49,36 +49,36 @@
 174033|Dana kıyma %15 yağlı (pişmiş)|kıyma,köfte,et|1 köfte (100 g çiğ)=83;1 porsiyon=85
 171798|Dana kıyma %20 yağlı (pişmiş)|kıyma,köfte,et|1 porsiyon=85
 171792|Dana kıyma %5 yağlı (pişmiş)|kıyma,köfte,et,yağsız kıyma|1 porsiyon=85
-173118|Bonfile/antrikot, yağsız (ızgara)|biftek,et,dana|1 porsiyon=85
+173118|Kontrfile, yağsız (ızgara)|biftek,et,dana|1 porsiyon=85
 171809|Dana but, yağsız (fırın)|et,dana|1 porsiyon=85
 174373|Kuzu but (fırın, yağlı-yağsız)|kuzu,et|1 porsiyon=85
 174314|Kuzu but, yağsız (fırın)|kuzu,et|1 porsiyon=85
 172935|Salam (dana)|salam,şarküteri|1 dilim=26
 174614|Sosis (dana, pişmiş)|sosis|1 adet=48
-173709|Ton balığı (suda, süzülmüş)|ton,balık|1 kutu=165
-173708|Ton balığı (yağlı, süzülmüş)|ton,balık|1 kutu=171
+173709|Ton balığı (suda, süzülmüş)|ton,balık|1 kutu (süzülmüş)=120
+173708|Ton balığı (yağlı, süzülmüş)|ton,balık|1 kutu (süzülmüş)=120
 175168|Somon (pişmiş, çiftlik)|somon,balık|yarım fileto=178;1 porsiyon=85
 173694|Levrek (pişmiş)|levrek,balık|1 fileto=101
 174182|Hamsi (çiğ)|hamsi,balık|1 porsiyon=85
 175120|Uskumru (pişmiş)|uskumru,balık|1 fileto=88
 175139|Sardalya (yağlı konserve)|sardalya,balık|1 kutu=92
 175180|Karides (pişmiş)|karides|1 porsiyon=85
-170457|Domates|domates|1 orta=123;1 çeri domates=17
+170457|Domates (çiğ)|domates|1 orta=123;1 çeri domates=17
 168409|Salatalık|salatalık,hıyar|1 adet (21 cm)=301;yarım su bardağı dilim=52
 169247|Marul|marul,salata|1 su bardağı doğranmış=47
 168462|Ispanak (çiğ)|ıspanak|1 su bardağı=30
-168463|Ispanak (haşlanmış)|ıspanak|1 su bardağı=180
+168463|Ispanak (haşlanmış)|ıspanak|1 su bardağı=150
 170438|Patates (haşlanmış)|patates|1 orta=136
 170093|Patates (fırında, kabuklu)|patates|1 orta=173
 169264|Patates kızartması (fırın)|patates,cips|10 adet=76
-170393|Havuç|havuç|1 orta=61
-170000|Kuru soğan|soğan|1 orta=110
-170427|Yeşil biber|biber|1 orta=119
+170393|Havuç (çiğ)|havuç|1 orta=61
+170000|Kuru soğan (çiğ)|soğan|1 orta=110
+170427|Yeşil biber (çiğ)|biber|1 orta=119
 169229|Patlıcan (haşlanmış)|patlıcan|1 su bardağı=99
-169291|Kabak|kabak,sakız kabağı|1 orta=196
-170379|Brokoli|brokoli|1 su bardağı=91
-169986|Karnabahar|karnabahar|1 su bardağı=107
-169251|Mantar|mantar|1 su bardağı=70
+169291|Kabak (çiğ)|kabak,sakız kabağı|1 orta=196
+170379|Brokoli (çiğ)|brokoli|1 su bardağı=91
+169986|Karnabahar (çiğ)|karnabahar|1 su bardağı=107
+169251|Mantar (çiğ)|mantar|1 su bardağı=70
 169141|Taze fasulye (haşlanmış)|fasulye|1 su bardağı=125
 170017|Bezelye (haşlanmış)|bezelye|yarım su bardağı=80
 169214|Mısır (konserve, süzülmüş)|mısır|1 su bardağı=164
@@ -130,11 +130,79 @@
 169677|Patates cipsi|cips|1 küçük paket=28
 167959|Patlamış mısır (yağsız)|popcorn,mısır|1 kase=8
 174852|Kola|kola,gazlı içecek|1 kutu (330 ml)=340
-169098|Portakal suyu (taze sıkma)|meyve suyu,portakal|1 su bardağı=248
-173933|Elma suyu (şekersiz)|meyve suyu|1 su bardağı=248
+169098|Portakal suyu (taze sıkma)|meyve suyu,portakal|1 su bardağı=207
+173933|Elma suyu (şekersiz)|meyve suyu|1 su bardağı=207
 168746|Bira|bira|1 kutu (330 ml)=330;50 cl=500
 173190|Kırmızı şarap|şarap|1 kadeh=147
 171920|Rakı / votka / viski (45°)|rakı,votka,viski,cin|1 tek (40 ml)=38
 173227|Çay (demlenmiş, şekersiz)|çay|1 çay bardağı=100
 171890|Filtre kahve (şekersiz)|kahve|1 kupa=237
 173177|Whey protein tozu (izolat)|protein,whey|1 ölçek=28.7
+171077|Tavuk göğsü (çiğ, derisiz)|tavuk,göğüs,fileto,çiğ|1 adet fileto=170;100 g=100
+171509|Tavuk göğsü (çiğ, marinasyonlu/su eklenmiş market ürünü)|tavuk,göğüs,fileto,çiğ|1 adet fileto=170
+173627|Tavuk but (çiğ, derisiz kemiksiz)|tavuk,but,pirzola,çiğ|1 adet=100
+173614|Tavuk baget (çiğ, derisiz)|tavuk,baget,but,çiğ|1 adet (kemiksiz eti)=70
+172390|Tavuk kanat (çiğ, derili)|tavuk,kanat,çiğ|1 adet (kemiksiz eti)=30
+171116|Tavuk kıyma (çiğ)|tavuk,kıyma,çiğ|100 g=100
+174515|Hindi göğsü (çiğ)|hindi,çiğ|1 dilim=30;100 g=100
+171790|Dana kıyma %5 yağlı (çiğ, yağsız)|kıyma,dana,çiğ|100 g=100;1 köfte=50
+174030|Dana kıyma %10 yağlı (çiğ)|kıyma,dana,çiğ|100 g=100;1 köfte=50
+171796|Dana kıyma %15 yağlı (çiğ, orta yağlı)|kıyma,dana,çiğ|100 g=100;1 köfte=50
+174036|Dana kıyma %20 yağlı (çiğ, yağlı)|kıyma,dana,çiğ|100 g=100;1 köfte=50
+174370|Kuzu kıyma (çiğ)|kıyma,kuzu,çiğ|100 g=100
+171206|Dana kuşbaşı (çiğ)|kuşbaşı,dana,et,çiğ|100 g=100
+171765|Dana bonfile (çiğ)|bonfile,dana,et,çiğ|1 dilim=100
+171757|Dana but / biftek (çiğ, yağsız)|biftek,but,dana,et,çiğ|100 g=100
+174055|Dana kontrfile (çiğ)|kontrfile,dana,et,çiğ|1 dilim=150
+175269|Dana eti, yağsız (çiğ)|dana,et,çiğ|100 g=100
+172508|Kuzu kuşbaşı (çiğ, yağsız)|kuşbaşı,kuzu,et,çiğ|100 g=100
+174313|Kuzu but (çiğ, yağsız)|kuzu,but,et,çiğ|100 g=100
+172496|Kuzu kol / gerdan (çiğ, yağlı-yağsız)|kuzu,kol,et,çiğ|100 g=100
+171060|Tavuk ciğeri (çiğ)|ciğer,tavuk,çiğ|100 g=100
+169451|Dana ciğeri (çiğ)|ciğer,dana,çiğ|100 g=100
+175167|Somon (çiğ, çiftlik)|somon,balık,çiğ|1 fileto=150
+175142|Levrek (çiğ)|levrek,balık,çiğ|1 balık (eti)=200
+175119|Uskumru (çiğ)|uskumru,balık,çiğ|1 balık (eti)=150
+173717|Alabalık (çiğ, çiftlik)|alabalık,balık,çiğ|1 balık (eti)=150
+171955|Morina / mezgit (çiğ)|morina,mezgit,balık,çiğ|1 fileto=150
+175159|Ton balığı (taze, çiğ)|ton,balık,çiğ|1 dilim=150
+174210|Karides (çiğ)|karides,çiğ|100 g=100
+168877|Pirinç (çiğ, kuru, uzun taneli)|pirinç,pilav,çiğ,kuru|1 su bardağı=175;1 porsiyon pilavlık=75
+168879|Baldo pirinç (çiğ, kuru, orta taneli)|baldo,pirinç,pilav,çiğ,kuru|1 su bardağı=180;1 porsiyon pilavlık=75
+169703|Esmer pirinç (çiğ, kuru)|pirinç,esmer,çiğ,kuru|1 su bardağı=175;1 porsiyon=75
+170688|Bulgur (çiğ, kuru)|bulgur,çiğ,kuru|1 su bardağı=160;1 porsiyon pilavlık=70
+169736|Makarna (çiğ, kuru)|makarna,spagetti,çiğ,kuru|1 porsiyon=80;1 paket=500
+169731|Erişte (çiğ, kuru, yumurtalı)|erişte,çiğ,kuru|1 porsiyon=80
+169699|Kuskus (çiğ, kuru)|kuskus,çiğ,kuru|1 porsiyon=70
+174284|Kırmızı mercimek (çiğ, kuru)|mercimek,çiğ,kuru|1 su bardağı=170;1 yemek kaşığı=12
+172420|Yeşil mercimek (çiğ, kuru)|mercimek,çiğ,kuru|1 su bardağı=170
+173756|Nohut (çiğ, kuru)|nohut,çiğ,kuru|1 su bardağı=170
+175190|Kuru fasulye (çiğ, kuru)|fasulye,çiğ,kuru|1 su bardağı=170
+175189|Barbunya (çiğ, kuru)|barbunya,çiğ,kuru|1 su bardağı=170
+175193|Kırmızı fasulye (çiğ, kuru)|fasulye,çiğ,kuru|1 su bardağı=170
+169715|İrmik|irmik|1 su bardağı=150;1 yemek kaşığı=10
+172791|Yufka / baklavalık yufka|yufka,börek|1 yaprak (yufka)=110;1 yaprak (baklavalık)=20
+170459|Domates salçası|salça|1 yemek kaşığı=16;1 tatlı kaşığı=6
+170026|Patates (çiğ)|patates,çiğ|1 orta boy=170
+169228|Patlıcan (çiğ)|patlıcan,çiğ|1 orta boy=250
+169975|Lahana (çiğ)|lahana,çiğ|1 su bardağı doğranmış=70
+169246|Pırasa (çiğ)|pırasa,çiğ|1 adet=90
+169260|Bamya (çiğ)|bamya,çiğ|1 su bardağı=100
+169961|Taze fasulye (çiğ)|fasulye,çiğ|1 su bardağı=100
+170419|Bezelye (çiğ)|bezelye,çiğ|1 su bardağı=130
+169205|Enginar (çiğ)|enginar,çiğ|1 orta boy=130
+170400|Kereviz kökü (çiğ)|kereviz,çiğ|1 orta boy=300
+169145|Pancar (çiğ)|pancar,çiğ|1 orta boy=80
+170416|Maydanoz|maydanoz|1 demet=60;1 yemek kaşığı kıyılmış=4
+169230|Sarımsak|sarımsak|1 diş=3
+169274|Semizotu (çiğ)|semizotu|1 su bardağı=40
+169387|Roka|roka|1 avuç=20
+168448|Bal kabağı (çiğ)|balkabağı,kabak,çiğ|1 dilim=100
+168482|Tatlı patates (çiğ)|patates,çiğ|1 orta boy=130
+169998|Mısır (taze, çiğ)|mısır,çiğ|1 koçan (taneleri)=100
+169276|Turp (çiğ)|turp|1 adet=5
+170108|Kırmızı biber (çiğ, tatlı)|biber,kapya,çiğ|1 adet=120
+170497|Sivri / acı biber (çiğ)|biber,sivri,çiğ|1 adet=15
+170005|Taze soğan|soğan|1 adet=15
+172233|Dereotu|dereotu|1 demet=50
+173475|Taze nane|nane|1 demet=30

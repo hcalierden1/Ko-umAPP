@@ -218,6 +218,11 @@ class _FoodSearchScreenState extends State<FoodSearchScreen> {
                 if (typed) ...[
                   _Section('Son yediklerin', r.recent, onTap: _pick),
                   _Section(
+                    'Türk yemekleri · ev tarifinden hesaplandı',
+                    r.dishes,
+                    onTap: _pick,
+                  ),
+                  _Section(
                     'Temel besinler · USDA laboratuvar verisi',
                     r.usda,
                     onTap: _pick,
@@ -228,7 +233,6 @@ class _FoodSearchScreenState extends State<FoodSearchScreen> {
                     onTap: _pick,
                     trailing: _search.loading ? 'aranıyor…' : null,
                   ),
-                  _Section('Ev yemekleri · yaklaşık', r.dishes, onTap: _pick),
                   if (r.isEmpty && !_search.loading && error == null)
                     const EmptyHint(
                       icon: Icons.search_off,
@@ -312,10 +316,13 @@ class _FoodTile extends StatelessWidget {
       if (f.quantity.isNotEmpty) f.quantity,
       if (f.source == FoodSource.usda && f.portions.isNotEmpty)
         '${f.portions.first.$1} = ${fmtNum(f.portions.first.$2)} g',
+      if (f.source == FoodSource.dish && f.portions.isNotEmpty)
+        '${f.portions.first.$1} ≈ ${fmtInt(f.kcalPer100! * f.portions.first.$2 / 100)} kcal',
       if (f.source == FoodSource.off && f.servingGrams != null)
         'porsiyon ${fmtNum(f.servingGrams!)} g',
     ].join(' · ');
     final showBadge = f.source == FoodSource.usda || f.source == FoodSource.off;
+    final state = f.source == FoodSource.usda ? weightState(f.name) : null;
     final ok = f.check == KcalCheck.verified;
     return SoftCard(
       margin: const EdgeInsets.only(top: 8),
@@ -344,8 +351,23 @@ class _FoodTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
-                if (sub.isNotEmpty)
-                  Text(sub, style: TextStyle(fontSize: 12, color: muted)),
+                if (sub.isNotEmpty || state != null)
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        if (state != null)
+                          TextSpan(
+                            text: sub.isEmpty ? state.$1 : '${state.$1} · ',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w800,
+                              color: state.$2,
+                            ),
+                          ),
+                        TextSpan(text: sub),
+                      ],
+                    ),
+                    style: TextStyle(fontSize: 12, color: muted),
+                  ),
               ],
             ),
           ),
@@ -510,4 +532,16 @@ class _BarcodeScanScreenState extends State<BarcodeScanScreen> {
       ),
     );
   }
+}
+
+/// Whether a generic food's values are for raw or cooked weight, read from
+/// its name, so the user knows what to put on the scale.
+(String, Color)? weightState(String name) {
+  final n = name.toLowerCase();
+  if (n.contains('(çiğ')) return ('ÇİĞ AĞIRLIK', const Color(0xFF2E7D32));
+  const cooked = ['pişmiş', 'haşlanmış', 'ızgara', 'kızarmış', 'fırında'];
+  if (cooked.any(n.contains)) {
+    return ('PİŞMİŞ AĞIRLIK', const Color(0xFFB26A00));
+  }
+  return null;
 }

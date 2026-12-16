@@ -122,7 +122,13 @@ void main() {
       searchUsda('yum').every((f) => f.check == KcalCheck.verified),
       isTrue,
     );
-    expect(searchUsda('tavuk g').first.name, 'Tavuk göğsü (pişmiş, derisiz)');
+    expect(
+      searchUsda('tavuk g').map((f) => f.name),
+      containsAll([
+        'Tavuk göğsü (pişmiş, derisiz)',
+        'Tavuk göğsü (çiğ, derisiz)',
+      ]),
+    );
     expect(searchUsda('ceviz').single.kcalPer100, 654);
   });
 

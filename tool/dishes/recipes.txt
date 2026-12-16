@@ -1,0 +1,137 @@
+# Ad | L=pişirme kaybı % ya da Y=pişmiş toplam ağırlık (g) | çiğ malzeme:gram
+Mercimek çorbası|L15|mercimek_k:170 sogan:100 havuc:70 un:10 tereyag:20 sivi_yag:15 su:1800
+Ezogelin çorbası|L15|mercimek_k:170 bulgur:30 pirinc:30 sogan:100 salca:32 tereyag:30 nane:2 su:2000
+Tarhana çorbası|L15|un:70 yogurt:40 domates:15 tereyag:20 salca:16 su:1500
+Yayla çorbası|L10|pirinc:70 yogurt:500 yumurta:50 un:20 tereyag:25 nane:3 su:1200
+Domates çorbası|L15|domates:800 un:30 tereyag:30 sut:200 salca:16 su:800
+Tavuk suyu çorbası (şehriyeli)|L15|tavuk_gogus:200 makarna:60 tereyag:15 havuc:50 su:1800
+Şehriye çorbası|L15|makarna:80 domates:150 salca:16 tereyag:25 su:1500
+Sebze çorbası|L15|patates:200 havuc:150 kabak:150 sogan:100 bezelye:50 sivi_yag:30 un:15 su:1500
+Mantar çorbası (kremalı)|L15|mantar:400 krema_hafif:200 un:25 tereyag:30 sut:300 sogan:50 su:800
+Düğün çorbası|L15|kuzu_kusbasi:250 un:40 yumurta:50 yogurt:150 tereyag:30 limon_suyu:30 su:1800
+İşkembe çorbası|L15|iskembe:500 un:40 tereyag:40 yumurta:50 sut:200 sarimsak:15 sirke:30 su:1700
+Kelle paça çorbası|L15|dil:150 iskembe:300 tereyag:30 un:20 sarimsak:10 limon_suyu:20 su:1800
+Kuru fasulye (etli)|L20|fasulye:340 kusbasi:250 sogan:150 salca:48 sivi_yag:40 tereyag:15 sivri:30 su:1500
+Kuru fasulye (zeytinyağlı, etsiz)|L20|fasulye:340 sogan:150 salca:48 zeytinyagi:60 sivri:30 su:1400
+Etli nohut|L20|nohut:340 kusbasi:250 sogan:150 salca:48 sivi_yag:40 tereyag:15 su:1500
+Barbunya pilaki|L20|barbunya:340 sogan:150 havuc:100 patates:150 sarimsak:15 salca:32 zeytinyagi:80 domates:150 su:1200
+Yeşil mercimek yemeği|L20|mercimek_y:340 sogan:150 bulgur:40 salca:32 sivi_yag:50 su:1400
+Taze fasulye (zeytinyağlı)|L20|taze_fasulye:750 sogan:150 domates:300 zeytinyagi:80 seker:5 su:200
+Etli taze fasulye|L20|taze_fasulye:750 kusbasi:250 sogan:150 domates:300 salca:16 sivi_yag:40 su:300
+Bezelye yemeği|L20|bezelye:500 patates:200 havuc:100 sogan:100 kiyma15:150 salca:16 sivi_yag:40 domates:150 su:400
+Ispanak yemeği|L25|ispanak:1000 pirinc:40 sogan:150 salca:16 sivi_yag:40 kiyma15:100 su:200
+Pırasa (zeytinyağlı)|L20|pirasa:1000 havuc:100 pirinc:40 zeytinyagi:80 limon_suyu:30 seker:5 su:300
+Kabak yemeği|L25|kabak:1000 sogan:100 pirinc:30 domates:200 zeytinyagi:50 dereotu:20 su:150
+Bamya yemeği|L20|bamya:500 kusbasi:150 sogan:100 domates:300 salca:16 tereyag:20 sivi_yag:20 limon_suyu:30 su:300
+Enginar (zeytinyağlı)|L20|enginar:900 havuc:100 patates:150 bezelye:100 sogan:100 zeytinyagi:100 limon_suyu:40 un:10 seker:10 su:400
+Türlü|L20|patlican:300 kabak:300 patates:200 biber:150 taze_fasulye:200 domates:300 sogan:150 sivi_yag:70 salca:16 su:300
+Patates yemeği (etli)|L20|patates:750 kusbasi:200 sogan:150 salca:32 sivi_yag:40 biber:50 su:600
+Kapuska|L25|lahana:1000 kiyma15:200 sogan:150 pirinc:40 salca:32 sivi_yag:40 su:300
+Karnıyarık|L25|patlican:1000 sivi_yag:110 kiyma15:300 sogan:150 domates:200 biber:100 salca:16 su:200
+İmam bayıldı|L25|patlican:1000 zeytinyagi:150 sogan:300 domates:300 sarimsak:30 seker:10 su:200
+Patlıcan musakka|L22|patlican:1000 sivi_yag:100 kiyma15:300 sogan:150 domates:200 biber:100 salca:16 su:200
+Hünkar beğendi|L30|kuzu_kusbasi:500 sogan:150 domates:200 sivi_yag:30 tereyag:15 patlican:1000 tereyag:50 un:40 sut:400 kasar:80
+Ali nazik|L25|patlican:800 yogurt:400 sarimsak:10 kiyma15:300 tereyag:40 salca:16 sogan:100
+Patlıcan kızartması|L30|patlican:500 sivi_yag:80
+Biber dolması (etli)|L20|biber:600 kiyma15:300 pirinc:120 sogan:150 domates:150 salca:16 sivi_yag:30 maydanoz:30 su:400
+Yaprak sarma (zeytinyağlı)|L15|asma:250 pirinc:350 sogan:400 zeytinyagi:150 kuru_uzum:30 cam_fistigi:20 seker:15 nane:5 su:700 limon_suyu:40
+Etli yaprak sarma|L15|asma:250 kiyma15:400 pirinc:200 sogan:150 salca:16 sivi_yag:30 su:500
+Lahana sarması|L15|lahana:800 kiyma15:400 pirinc:200 sogan:150 salca:32 sivi_yag:30 su:500
+Mücver|L40|kabak:1000 yumurta:150 un:100 beyaz_peynir:100 dereotu:30 taze_sogan:50 sivi_yag:100
+Izgara köfte|Y867|kiyma20_izgara:667 sogan:150 ekmek:100
+İzmir köfte|L20|kiyma15:500 sogan:75 ekmek:50 patates:600 biber:200 domates:300 salca:16 sivi_yag:40 su:400
+İçli köfte|L15|bulgur:400 irmik:50 kiyma15:150 kiyma20:300 sogan:200 ceviz:50 sivi_yag:130 su:450
+Mercimek köftesi|L10|mercimek_k:340 bulgur:340 sogan:200 zeytinyagi:100 salca:48 taze_sogan:100 maydanoz:60 su:900 limon_suyu:30
+Çiğ köfte (etsiz)|L5|bulgur:500 salca:100 sogan:150 zeytinyagi:50 pekmez:30 su:500
+Adana kebap|Y769|kuzu_kiyma_p:669 kapya:100 sivri:50
+Urfa kebap|Y769|kuzu_kiyma_p:669 kapya:100 sogan:50
+Beyti|Y1830|kuzu_kiyma_p:669 lavas:500 tereyag:50 salca:30 yogurt:400 domates:200
+İskender|Y2100|kiyma20_p:650 pide_ekmegi:600 tereyag:100 domates:300 salca:30 yogurt:500
+Tas kebabı|L25|kusbasi:500 sogan:200 domates:200 salca:32 tereyag:30 sivi_yag:20 un:10 su:400
+Orman kebabı|L20|kuzu_kusbasi:500 patates:300 havuc:150 bezelye:150 sogan:150 domates:150 sivi_yag:40 su:400
+Etli güveç|L25|kusbasi:500 patlican:300 biber:150 domates:300 sogan:150 sarimsak:15 sivi_yag:40 su:200
+Et sote|L25|kusbasi:500 sogan:150 biber:150 domates:150 sivi_yag:30 tereyag:15
+Kuzu şiş|Y700|kuzu_kol_p:340 kuzu_kusbasi_p:360
+Tavuk şiş|Y790|tavuk_gogus_p:725 yogurt:60 zeytinyagi:20 salca:16
+Tavuk sote|L20|tavuk_gogus:600 sogan:150 biber:200 domates:250 mantar:150 sivi_yag:30 tereyag:15
+Fırın tavuk|Y746|tavuk_but_derili_p:710 sivi_yag:20 salca:16
+Döner (et, porsiyon)|Y1000|kiyma20_p:980 sivi_yag:20
+Tavuk döner (porsiyon)|Y1000|tavuk_but_p:920 sivi_yag:30 yogurt:50
+Döner dürüm (et)|Y255|kiyma20_p:120 lavas:80 domates:20 marul:15 sogan:15 sivi_yag:5
+Tavuk dürüm|Y288|tavuk_but_p:120 lavas:80 marul:20 domates:20 tursu:10 patates_kiz:30 sivi_yag:8
+Kokoreç|Y260|ekmek:100 kuzu_kol_rost:150 tereyag:10
+Hamsi tava|L20|hamsi:1000 un:80 sivi_yag:100
+Izgara balık (levrek/çupra)|L25|levrek:1000 zeytinyagi:20
+Midye dolma|L10|midye:300 pirinc:250 sogan:200 zeytinyagi:80 kuru_uzum:20 seker:10 su:350
+Sucuklu yumurta|L5|sucuk_a:50 sucuk_b:50 yumurta:100 tereyag:5
+Menemen|L20|domates:400 biber:200 yumurta:200 sivi_yag:30
+Omlet (peynirli)|L5|yumurta:150 beyaz_peynir:40 tereyag:10 sut:20
+Pirinç pilavı (tereyağlı)|L10|pirinc:175 tereyag:30 su:350
+Bulgur pilavı|L10|bulgur:160 sogan:50 salca:16 biber:30 tereyag:20 sivi_yag:10 su:400
+Nohutlu pilav|L10|pirinc:175 nohut_h:100 tereyag:30 su:350
+Tavuk pilav|L15|pirinc:350 tavuk_gogus:400 tereyag:50 nohut_h:100 su:700
+Makarna (domates soslu)|Y1480|makarna:500 su:625 domates:400 salca:16 zeytinyagi:40 sogan:50
+Kıymalı makarna|Y1640|makarna:500 su:625 kiyma15:250 sogan:100 domates:300 salca:16 sivi_yag:20
+Fırın makarna|L15|makarna:500 su:625 sut:1000 un:60 tereyag:60 yumurta:100 kasar:150 beyaz_peynir:100
+Erişte (tereyağlı, cevizli)|Y620|eriste:250 su:300 tereyag:40 ceviz:30
+Mantı (yoğurtlu)|Y1936|un:500 yumurta:50 su:350 kiyma20:250 sogan:100 yogurt:600 sarimsak:10 tereyag:60 salca:16
+Kısır|L0|bulgur:340 su:400 salca:48 domates:200 taze_sogan:100 maydanoz:100 nane:10 zeytinyagi:80 limon_suyu:40 pekmez:30
+Lahmacun|L20|un:500 su:300 sivi_yag:20 kiyma20:400 sogan:150 domates:300 biber:150 maydanoz:50 salca:32
+Kıymalı pide|L15|un:500 su:300 sivi_yag:20 yumurta:50 kiyma15:400 sogan:150 domates:200 biber:100 tereyag:40
+Kaşarlı pide|L12|un:500 su:300 sivi_yag:20 kasar:400 tereyag:40 yumurta:50
+Kuşbaşılı pide|L15|un:500 su:300 sivi_yag:20 kusbasi:400 domates:150 biber:100 tereyag:40
+Etli ekmek|L15|un:500 su:300 kiyma15:500 sogan:100 domates:150 biber:100 tereyag:30
+Su böreği|L10|un:500 yumurta:250 su:300 tereyag:200 beyaz_peynir:300 maydanoz:30
+Sigara böreği|L10|yufka:330 beyaz_peynir:250 maydanoz:20 yumurta:50 sivi_yag:120
+Ispanaklı börek|L22|yufka:330 ispanak:500 sogan:100 beyaz_peynir:150 sut:200 yumurta:100 sivi_yag:100
+Kıymalı börek|L15|yufka:330 kiyma15:300 sogan:150 sut:200 yumurta:100 sivi_yag:100
+Patatesli börek|L15|yufka:330 patates:500 sogan:100 sut:200 yumurta:100 sivi_yag:100
+Gözleme (peynirli)|L10|un:500 su:280 beyaz_peynir:300 maydanoz:30 tereyag:60
+Gözleme (patatesli)|L12|un:500 su:280 patates:600 sogan:100 sivi_yag:20 tereyag:60
+Kumpir|Y525|patates:400 tereyag:20 kasar:50 misir:30 tursu:20 sosis:30 zeytin_yesil:15 sivi_yag:8 patates_h:20 havuc:12
+Kaşarlı tost|Y115|ekmek:70 kasar:40 tereyag:8
+Karışık tost|Y140|ekmek:70 kasar:30 sucuk_a:10 sucuk_b:10 salam:15 tereyag:8
+Islak hamburger|Y110|ekmek:50 kiyma20_p:35 tereyag:6 salca:5 domates:10 su:5
+Simit|L15|un:500 su:280 pekmez:100 susam:120
+Poğaça (peynirli)|L12|un:500 yogurt:125 sut:125 sivi_yag:125 tereyag:50 yumurta:50 beyaz_peynir:150
+Açma|L12|un:500 sut:250 sivi_yag:60 tereyag:125 seker:30 yumurta:50
+Pişi|L10|un:500 su:300 sivi_yag:120
+Bazlama|L12|un:500 yogurt:100 su:200 sivi_yag:15
+Katmer|L10|un:300 su:150 tereyag:150 krema:150 fistik:120 seker:100
+Sucuk|Y100|sucuk_a:50 sucuk_b:50
+Pastırma|Y100|kuru_et:85 cemen:8 sarimsak:4 paprika:3
+Kaşar peyniri|Y100|kasar:100
+Tahin pekmez|Y100|tahin:50 pekmez:50
+Çoban salatası|L0|domates:300 salatalik:200 sogan:80 biber:80 maydanoz:20 zeytinyagi:30 limon_suyu:20
+Mevsim salata|L0|marul:250 roka:50 havuc:50 domates:100 zeytinyagi:25 limon_suyu:20
+Gavurdağı salatası|L0|domates:300 sogan:100 biber:100 maydanoz:30 ceviz:60 zeytinyagi:40 pekmez:30
+Piyaz|L0|fasulye_h:500 sogan:150 maydanoz:30 yumurta_h:100 zeytinyagi:50 sirke:30
+Patates salatası|L0|patates_h:600 taze_sogan:50 maydanoz:30 zeytinyagi:50 limon_suyu:30
+Cacık|L0|yogurt:500 salatalik:250 su:150 sarimsak:5 zeytinyagi:10 nane:2
+Haydari|L0|suzme:400 beyaz_peynir:100 sarimsak:10 dereotu:15 zeytinyagi:30
+Ezme (acılı)|L0|domates:300 sivri:150 sogan:100 maydanoz:30 salca:30 zeytinyagi:40 pekmez:20
+Atom|L0|suzme:300 tereyag:40 paprika:5
+Baklava|Y2650|yufka:500 tereyag:500 ceviz:300 seker:1000 su:700
+Künefe|Y1850|yufka:500 tereyag:200 mozzarella:300 seker:600 su:500 fistik:30
+Kadayıf (şerbetli)|Y2250|yufka:500 tereyag:250 ceviz:200 seker:800 su:700
+Şekerpare|Y1900|un:500 irmik:50 tereyag:250 seker:850 yumurta:100 su:600
+Revani|Y2450|irmik:300 un:150 yumurta:250 seker:850 yogurt:250 sivi_yag:100 su:800
+Lokma|Y1750|un:500 su:500 sivi_yag:200 seker:600 su:500
+Sütlaç|L20|sut:1000 pirinc:80 seker:180 pirinc_unu:30
+Kazandibi|L15|sut:1000 seker:200 pirinc_unu:60 nisasta:30 tereyag:20
+Tavuk göğsü (tatlı)|L15|sut:1000 seker:200 pirinc_unu:100 tavuk_gogus:50
+Keşkül|L15|sut:1000 seker:180 badem:100 pirinc_unu:50 nisasta:20
+Supangle|L15|sut:1000 seker:200 kakao:40 un:50 nisasta:30 tereyag:30 bitter:50
+Profiterol|Y1700|su:250 tereyag:125 un:190 yumurta:300 sut:600 seker:120 bitter:150 krema:200
+Trileçe|Y1650|yumurta:250 seker:430 un:200 sut:500 krema:300
+Aşure|L30|bugday:250 nohut_h:150 fasulye_h:150 seker:400 kuru_kayisi:100 kuru_incir:100 kuru_uzum:100 ceviz:50 su:3000
+İrmik helvası|L15|irmik:300 tereyag:125 sut:750 seker:300 cam_fistigi:30
+Tahin helvası|Y100|tahin:52 seker:46 su:2
+Lokum|Y1300|seker:1000 nisasta:150 su:1000
+Maraş dondurması|Y1150|sut:1000 seker:350 nisasta:10
+Ayran|L0|yogurt:600 su:400
+Türk kahvesi (şekersiz)|L0|kahve:100
+Türk kahvesi (orta şekerli)|L0|kahve:65 seker:5
+Çay (1 şekerli)|L0|cay:100 seker:4
+Salep|L5|sut:200 seker:20 nisasta:4
+Limonata|L0|limon_suyu:100 seker:100 su:800

@@ -37,9 +37,10 @@ const tourSteps = [
     2,
     Icons.fitness_center,
     'Spor',
-    'Takvim: haftanın 7 günü; her günün altına o gün yaptığın hareketleri '
-        'ekle, hangi gün ne çalıştığını gör. Seanslar: kardiyo ve yakılan '
-        'kalori. Hareketler: her hareketin ağırlık geçmişi ve rekorların.',
+    'Program: haftalık spor programın. Pazartesiden pazara her günün '
+        'altına o gün yaptığın hareketleri bir kere ekle; değiştirmek '
+        'istediğinde düzenlersin. Seanslar: kardiyo ve yakılan kalori. '
+        'Hareketler: her hareketin ağırlık geçmişi ve rekorların.',
   ),
   TourStep(
     3,

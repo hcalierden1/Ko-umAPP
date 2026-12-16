@@ -23,6 +23,7 @@ class TwinStore extends ChangeNotifier {
   static const _measureKey = 'measures_v1';
   static const _photoKey = 'progress_photos_v1';
   static const _tourKey = 'tour_done_v1';
+  static const _planKey = 'week_plan_v1';
 
   /// Prefs of the removed hologram / 3D scan features; deleted on load.
   static const _legacyKeys = [
@@ -49,6 +50,31 @@ class TwinStore extends ChangeNotifier {
   final List<Measurement> _measures = [];
   final List<ProgressPhoto> _photos = [];
   bool _tourDone = false;
+  final Map<int, List<String>> _plan = {};
+
+  /// The fixed weekly program: exercise ids for a weekday
+  /// (DateTime.monday = 1 … DateTime.sunday = 7). The same every week.
+  List<String> planFor(int weekday) => List.unmodifiable(_plan[weekday] ?? []);
+
+  Future<void> addToPlan(int weekday, String exerciseId) {
+    final day = _plan.putIfAbsent(weekday, () => []);
+    if (!day.contains(exerciseId)) day.add(exerciseId);
+    return _savePlan();
+  }
+
+  Future<void> removeFromPlan(int weekday, String exerciseId) {
+    _plan[weekday]?.remove(exerciseId);
+    return _savePlan();
+  }
+
+  Future<void> _savePlan() async {
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _planKey,
+      jsonEncode({for (final e in _plan.entries) '${e.key}': e.value}),
+    );
+  }
 
   /// Whether the first-run guide was finished or skipped.
   bool get tourDone => _tourDone;
@@ -110,6 +136,20 @@ class TwinStore extends ChangeNotifier {
     }
     _readList(prefs, _photoKey, _photos, ProgressPhoto.fromJson);
     _tourDone = prefs.getBool(_tourKey) ?? false;
+    _plan.clear();
+    final plan = prefs.getString(_planKey);
+    if (plan != null) {
+      try {
+        (jsonDecode(plan) as Map<String, dynamic>).forEach((k, v) {
+          final d = int.tryParse(k);
+          if (d != null && d >= 1 && d <= 7) {
+            _plan[d] = [for (final id in v as List) '$id'];
+          }
+        });
+      } catch (_) {
+        // Corrupt plan: start with an empty program.
+      }
+    }
     if (_photos.isNotEmpty) {
       try {
         await PhotoFiles.init();
@@ -387,6 +427,7 @@ class TwinStore extends ChangeNotifier {
     }
     _photos.clear();
     _tourDone = false;
+    _plan.clear();
     for (final k in [
       _profileKey,
       _bodyKey,
@@ -397,6 +438,7 @@ class TwinStore extends ChangeNotifier {
       _measureKey,
       _photoKey,
       _tourKey,
+      _planKey,
     ]) {
       await prefs.remove(k);
     }

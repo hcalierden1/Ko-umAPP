@@ -23,7 +23,7 @@ class WorkoutScreen extends StatelessWidget {
           title: const Text('Spor'),
           bottom: const TabBar(
             tabs: [
-              Tab(text: 'Takvim'),
+              Tab(text: 'Program'),
               Tab(text: 'Seanslar'),
               Tab(text: 'Hareketler'),
             ],

@@ -26,11 +26,30 @@ class GenericFood {
   });
 }
 
+/// A Turkish dish: per-100 g values computed from a standard home recipe
+/// (tool/dishes) from USDA ingredient values, with the usual
+/// portions in grams.
+class Dish {
+  final String name;
+  final double kcal, protein, carbs, fat;
+  final List<(String, double)> portions;
+  final List<String> aliases;
+  const Dish(
+    this.name,
+    this.kcal,
+    this.protein,
+    this.carbs,
+    this.fat,
+    this.portions, {
+    this.aliases = const [],
+  });
+}
+
 enum FoodSource {
   usda('USDA FoodData Central'),
   off('Open Food Facts'),
   recent('Son yediklerin'),
-  dish('Ev yemeği (tarif ortalaması)');
+  dish('Türk yemeği (ev tarifinden hesaplandı)');
 
   final String label;
   const FoodSource(this.label);
@@ -108,6 +127,21 @@ class FoodItem {
     check: check,
     checkNote: note,
     code: code,
+  );
+
+  factory FoodItem.dish(Dish d) => FoodItem(
+    name: d.name,
+    kcalPer100: d.kcal,
+    protein: d.protein,
+    carbs: d.carbs,
+    fat: d.fat,
+    portions: d.portions,
+    servingGrams: d.portions.first.$2,
+    source: FoodSource.dish,
+    check: KcalCheck.unverified,
+    checkNote:
+        'Standart ev tarifinden, malzemelerin USDA laboratuvar değerleriyle '
+        'hesaplandı. Yağ ve şeker miktarına göre ±%20 değişebilir.',
   );
 
   factory FoodItem.usda(GenericFood f) => FoodItem(
